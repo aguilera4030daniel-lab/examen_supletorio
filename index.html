@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Examen Supletorio - Instalación de Sistemas Operativos</title>
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --accent-color: #e74c3c;
+            --light-color: #ecf0f1;
+            --dark-color: #34495e;
+            --success-color: #27ae60;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--dark-color));
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        nav {
+            background-color: var(--dark-color);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+        
+        nav ul {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+        }
+        
+        nav li {
+            margin: 0;
+        }
+        
+        nav a {
+            display: block;
+            color: white;
+            text-decoration: none;
+            padding: 1rem 1.5rem;
+            transition: background-color 0.3s;
+        }
+        
+        nav a:hover {
+            background-color: var(--primary-color);
+        }
+        
+        section {
+            padding: 3rem 0;
+            background-color: white;
+            margin-bottom: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 2rem;
+            color: var(--primary-color);
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background-color: var(--secondary-color);
+            margin: 0.5rem auto;
+            border-radius: 2px;
+        }
+        
+        .student-info {
+            text-align: center;
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            background-color: var(--light-color);
+            border-radius: 8px;
+        }
+        
+        .student-info h3 {
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+        
+        .installation-steps {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+        
+        .step {
+            flex: 1 1 300px;
+            margin-bottom: 1.5rem;
+            padding: 1.5rem;
+            background-color: var(--light-color);
+            border-radius: 8px;
+            border-left: 4px solid var(--secondary-color);
+        }
+        
+        .step-number {
+            display: inline-block;
+            background-color: var(--secondary-color);
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 30px;
+            margin-right: 10px;
+            font-weight: bold;
+        }
+        
+        .step h3 {
+            display: inline-block;
+            color: var(--primary-color);
+        }
+        
+        .step-image {
+            width: 100%;
+            margin: 1rem 0;
+            border-radius: 6px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+        }
+        
+        .step-image:hover {
+            transform: scale(1.02);
+        }
+        
+        .placeholder-image {
+            width: 100%;
+            height: 200px;
+            background-color: #ddd;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 6px;
+            margin: 1rem 0;
+            color: #777;
+            font-style: italic;
+        }
+        
+        .os-section {
+            margin-bottom: 3rem;
+        }
+        
+        .voucher-container {
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .voucher-placeholder {
+            width: 100%;
+            height: 300px;
+            background-color: #f8f9fa;
+            border: 2px dashed #ccc;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            margin: 1rem 0;
+            color: #777;
+        }
+        
+        .voucher-placeholder i {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: #bbb;
+        }
+        
+        footer {
+            background-color: var(--primary-color);
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 2rem;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background-color 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn:hover {
+            background-color: #2980b9;
+        }
+        
+        .warning-note {
+            background-color: #fff8e1;
+            border-left: 4px solid #ffc107;
+            padding: 1rem;
+            margin: 1.5rem 0;
+            border-radius: 4px;
+        }
+        
+        @media (max-width: 768px) {
+            nav ul {
+                flex-direction: column;
+            }
+            
+            header h1 {
+                font-size: 2rem;
+            }
+            
+            .installation-steps {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Examen Supletorio</h1>
+            <p>Instalación de Sistemas Operativos: Ubuntu Server y Windows Server</p>
+        </div>
+    </header>
+    
+    <nav>
+        <div class="container">
+            <ul>
+                <li><a href="#introduccion">Introducción</a></li>
+                <li><a href="#ubuntu">Ubuntu Server</a></li>
+                <li><a href="#windows">Windows Server</a></li>
+                <li><a href="#voucher">Voucher de Pago</a></li>
+            </ul>
+        </div>
+    </nav>
+    
+    <main class="container">
+        <section id="introduccion">
+            <h2 class="section-title">Introducción</h2>
+            <div class="student-info">
+                <h3>Información del Estudiante</h3>
+                <p><strong>Nombre:</strong> [NOMBRE COMPLETO DEL ESTUDIANTE]</p>
+                <p><strong>Materia:</strong> [NOMBRE DE LA MATERIA]</p>
+                <p><strong>Fecha:</strong> [FECHA DE ENTREGA]</p>
+            </div>
+            
+            <div class="warning-note">
+                <p><strong>Nota importante:</strong> Esta página web ha sido desarrollada como parte del examen supletorio. Contiene las instrucciones paso a paso para la instalación de Ubuntu Server y Windows Server, incluyendo capturas de pantalla del proceso.</p>
+            </div>
+            
+            <p>El objetivo de este examen es demostrar el conocimiento sobre los procesos de instalación de sistemas operativos de servidor, específicamente Ubuntu Server y Windows Server. A continuación, se presentan las guías detalladas para cada instalación.</p>
+        </section>
+        
+        <section id="ubuntu">
+            <h2 class="section-title">Instalación de Ubuntu Server</h2>
+            
+            <div class="os-section">
+                <h3>Preparación para la instalación</h3>
+                <p>Antes de comenzar, necesitarás:</p>
+                <ul>
+                    <li>Imagen ISO de Ubuntu Server</li>
+                    <li>Medio de instalación (USB, DVD)</li>
+                    <li>Computadora con al menos 2GB de RAM y 25GB de espacio en disco</li>
+                </ul>
+            </div>
+            
+            <div class="installation-steps">
+                <div class="step">
+                    <span class="step-number">1</span>
+                    <h3>Inicio desde el medio de instalación</h3>
+                    <p>Configura la BIOS/UEFI para iniciar desde el medio de instalación (USB o DVD). Al iniciar, verás el menú de instalación de Ubuntu Server.</p>
+                    <div class="placeholder-image">
+                        [CAPTURA DE PANTALLA: Menú de inicio de Ubuntu Server]
+                    </div>
+                </div>
+                
+                <div class="step">
+                    <span class="step-number">2</span>
+                    <h3>Selección de idioma</h3>
+                    <p>Selecciona el idioma para el proceso de instalación. Recomendamos usar inglés para evitar problemas de caracteres especiales.</p>
+                    <div class="placeholder-image">
+                        [CAPTURA DE PANTALLA: Selección de idioma]
+                    </div>
+                </div>
+                
+                <div class="step">
+                    <span class="step-number">3</span>
+                    <h3>Configuración de teclado</h3>
+                    <p>Selecciona la distribución del teclado según tu región. Puedes probar la configuración en el campo proporcionado.</p>
+                    <div class="placeholder-image">
+                        [CAPTURA DE PANTALLA: Configuración de teclado]
+                    </div>
+                </div>
+                
+                <div class="step">
+                    <span class="step-number">4</span>
+                    <h3>Configuración de red</h3>
+                    <p>Asigna un nombre de host al servidor y configura la conexión de red. Puedes usar DHCP o configurar una IP estática.</p>
+                    <div class="placeholder-image">
+                        [CAPTURA DE PANTALLA: Configuración de red]
+                    </div>
+                </div>
+                
+                <div class="step">
+                    <span class="step-number">5</span>
+                    <h3>Configuración de usuarios</h3>
+                    <p>Crea una cuenta de usuario y establece una contraseña segura. También se te pedirá configurar el usuario root.</p>
+                    <div class="placeholder-image">
+                        [CAPTURA DE PANTALLA: Configuración de usuarios]
+                    </div>
+                </div>
+                
+                <div class="step">
+                    <span class="step-number">6</span>
+                    <h3>Particionado del disco</h3>
+                    <p>Selecciona el método de particionado. Para servidores, recomendamos el particionado manual para un mayor control.</p>
+                    <div class="placeholder-image">
+                        [CAPTURA DE PANTALLA: Particionado del disco]
+                    </div>
+                </div>
+                
+                <div class="step">
+                    <span class="step-number">7</span>
+                    <h3>Selección de paquetes</h3>
+                    <p>Elige los servicios adicionales que deseas instalar (SSH server, LAMP stack, etc.). Para un servidor básico, instala al menos el servidor SSH.</p>
+                    <div class="placeholder-image">
+                        [CAPTURA DE PANTALLA: Selección de paquetes]
+                    </div>
+                </div>
+                
+                <div class="step">
+                    <span class="step-number">8</span>
+                    <h3>Instalación del sistema</h3>
+                    <p>El sistema comenzará a instalarse. Este proceso puede tomar varios minutos dependiendo del hardware y los paquetes seleccionados.</p>
+                    <div class="placeholder-image">
+                        [CAPTURA DE PANTALLA: Proceso de instalación]
+                    </div>
+                </div>
+                
+                <div class="step">
+                    <span class="step-number">9</span>
+                    <h3>Finalización</h3>
+                    <p>Una vez completada la instalación, reinicia el sistema y retira el medio de instalación. Tu servidor Ubuntu estará listo para usar.</p>
+                    <div class="placeholder-image">
+                        [CAPTURA DE PANTALLA: Finalización de instalación]
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="windows">
+            <h2 class="section-title">Instalación de Windows Server</h2>
+            
+            <div class="os-section">
+                <h3>Preparación para la instalación</h3>
+                <p>Antes de comenzar, necesitarás:</p>
+                <ul>
+                    <li>Imagen ISO de Windows Server</li>
+                    <li>Medio de instalación (USB, DVD)</li>
+                    <li>Clave de producto válida</li>
+                    <li>Computadora con al menos 2GB de RAM y 32GB de espacio en disco</li>
+                </ul>
+            </div>
+            
+            <div class="installation-steps">
+                <div class="step">
+                    <span class="step-number">1</span>
+                    <h3>Inicio desde el medio de instalación</h3>
+                    <p>Configura la BIOS/UEFI para iniciar desde el medio de instalación. Verás la pantalla inicial de Windows Server.</p>
+                    <div class="placeholder-image">
+                        [CAPTURA DE PANTALLA: Pantalla inicial de Windows Server]
+                    </div>
+                </div>
+                
+                <div class="step">
+                    <span class="step-number">2</span>
+                    <h3>Configuración regional</h3>
+                    <p>Selecciona el idioma, formato de hora y moneda, y distribución de teclado. Haz clic en "Siguiente" para continuar.</p>
+                    <div class="placeholder-image">
+                        [CAPTURA DE PANTALLA: Configuración regional]
+                    </div>
+                </div>
+                
+                <div class="step">
+                    <span class="step-number">3</span>
+                    <h3>Inicio de la instalación</h3>
+                    <p>Haz clic en "Instalar ahora" para comenzar el proceso de instalación de Windows Server.</p>
+                    <div class="placeholder-image">
+                        [CAPTURA DE PANTALLA: Botón Instalar ahora]
+                    </div>
+                </div>
+                
+                <div class="step">
+                    <span class="step-number">4</span>
+                    <h3>Selección de edición</h3>
+                    <p>Elige la edición de Windows Server que deseas instalar (Standard, Datacenter, etc.) y la opción de instalación (con o sin interfaz gráfica).</p>
+                    <div class="placeholder-image">
+                        [CAPTURA DE PANTALLA: Selección de edición]
+                    </div>
+                </div>
+                
+                <div class="step">
+                    <span class="step-number">5</span>
+                    <h3>Aceptación de licencia</h3>
+                    <p>Lee y acepta los términos de licencia para continuar con la instalación.</p>
+                    <div class="placeholder-image">
+                        [CAPTURA DE PANTALLA: Términos de licencia]
+                    </div>
+                </div>
+                
+                <div class="step">
+                    <span class="step-number">6</span>
+                    <h3>Tipo de instalación</h3>
+                    <p>Selecciona "Instalación personalizada" para una instalación limpia de Windows Server.</p>
+                    <div class="placeholder-image">
+                        [CAPTURA DE PANTALLA: Tipo de instalación]
+                    </div>
+                </div>
+                
+                <div class="step">
+                    <span class="step-number">7</span>
+                    <h3>Particionado del disco</h3>
+                    <p>Selecciona o crea las particiones donde se instalará Windows Server. Para servidores, recomendamos al menos dos particiones: sistema y datos.</p>
+                    <div class="placeholder-image">
+                        [CAPTURA DE PANTALLA: Particionado del disco]
+                    </div>
+                </div>
+                
+                <div class="step">
+                    <span class="step-number">8</span>
+                    <h3>Instalación del sistema</h3>
+                    <p>Windows Server comenzará a instalarse. El sistema se reiniciará varias veces durante este proceso.</p>
+                    <div class="placeholder-image">
+                        [CAPTURA DE PANTALLA: Proceso de instalación]
+                    </div>
+                </div>
+                
+                <div class="step">
+                    <span class="step-number">9</span>
+                    <h3>Configuración de administrador</h3>
+                    <p>Establece una contraseña segura para la cuenta de administrador. Esta cuenta tendrá privilegios completos en el sistema.</p>
+                    <div class="placeholder-image">
+                        [CAPTURA DE PANTALLA: Configuración de contraseña de administrador]
+                    </div>
+                </div>
+                
+                <div class="step">
+                    <span class="step-number">10</span>
+                    <h3>Escritorio y configuración inicial</h3>
+                    <p>Una vez completada la instalación, accederás al escritorio de Windows Server. Desde aquí puedes configurar roles y características del servidor.</p>
+                    <div class="placeholder-image">
+                        [CAPTURA DE PANTALLA: Escritorio de Windows Server]
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="voucher">
+            <h2 class="section-title">Voucher de Pago</h2>
+            
+            <div class="voucher-container">
+                <p>A continuación se muestra el comprobante de pago del examen supletorio, que incluye:</p>
+                <ul>
+                    <li>Nombre completo del estudiante</li>
+                    <li>Iniciales de la materia en la descripción</li>
+                </ul>
+                
+                <div class="voucher-placeholder">
+                    <i>[ICONO DE COMPROBANTE]</i>
+                    <p>[CAPTURA DE PANTALLA DEL VOUCHER DE PAGO]</p>
+                    <p><strong>Nombre:</strong> [NOMBRE COMPLETO DEL ESTUDIANTE]</p>
+                    <p><strong>Descripción:</strong> [INICIALES DE LA MATERIA] - Examen Supletorio</p>
+                </div>
+                
+                <div class="warning-note">
+                    <p><strong>Importante:</strong> El voucher debe mostrar claramente el nombre completo del estudiante y las iniciales de la materia en la descripción. Si no cumple con estos requisitos, el examen no será revisado.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <footer>
+        <div class="container">
+            <p>Examen Supletorio - Instalación de Sistemas Operativos</p>
+            <p>Publicado en: [SERVICIO DE HOSPEDAJE GRATUITO]</p>
+            <p>Enlace: [URL DE LA PÁGINA WEB]</p>
+        </div>
+    </footer>
+</body>
+</html>
